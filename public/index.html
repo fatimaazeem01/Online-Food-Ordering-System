@@ -1,0 +1,1285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodHub | Admin Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --primary: #f28b36;
+    --primary-light: #fff1e5;
+    --dark: #172238;
+    --sidebar: #172238;
+    --bg: #f5f6fa;
+    --white: #ffffff;
+    --text: #202b40;
+    --muted: #8b94a7;
+    --border: #edf0f5;
+    --green: #16a36a;
+    --red: #e05252;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    height: 100vh;
+    background: var(--sidebar);
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 28px 18px;
+    color: white;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    margin-bottom: 48px;
+}
+
+.logo-icon {
+    background: var(--primary);
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
+
+.logo h2 {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-label {
+    color: #7e8aa2;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 0 13px;
+    margin-bottom: 15px;
+}
+
+.sidebar button {
+    width: 100%;
+    padding: 15px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #aeb8cb;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 10px;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: .2s;
+    text-align: left;
+}
+
+.sidebar button i {
+    width: 20px;
+    font-size: 16px;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+    background: var(--primary);
+    color: white;
+}
+
+.sidebar-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 18px;
+    right: 18px;
+    padding: 17px;
+    background: #25334d;
+    border-radius: 12px;
+}
+
+.sidebar-bottom p {
+    color: #aeb8cb;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    margin-left: 255px;
+    padding: 30px 36px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 10px 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.profile-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+}
+
+.profile h4 {
+    font-size: 13px;
+}
+
+.profile small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* SECTIONS */
+
+.section {
+    display: none;
+    animation: fade .3s ease;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+/* STAT CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 23px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px rgba(20,30,50,.025);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+
+.orange { background: #fff1e5; color: #f28b36; }
+.blue { background: #e9f1ff; color: #4b83db; }
+.green { background: #e6f8ef; color: #16a36a; }
+.purple { background: #f2eaff; color: #9061d9; }
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    margin-top: 8px;
+    font-weight: 800;
+}
+
+/* PANELS */
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 15px rgba(20,30,50,.025);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.panel-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.panel-header span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* FORMS */
+
+form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #667085;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #e4e8ef;
+    border-radius: 9px;
+    background: #fafbfc;
+    color: var(--text);
+    outline: none;
+    font-size: 13px;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary);
+    background: white;
+}
+
+.form-full {
+    grid-column: 1 / -1;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 19px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.primary-btn:hover {
+    background: #dc7928;
+    transform: translateY(-1px);
+}
+
+.action-btn {
+    padding: 8px 11px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    margin: 2px;
+}
+
+.edit-btn {
+    background: #eaf1ff;
+    color: #4777ca;
+}
+
+.delete-btn {
+    background: #fff0ef;
+    color: #d94d4d;
+}
+
+.small-btn {
+    background: #edf3ff;
+    color: #4777ca;
+}
+
+/* TABLES */
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th {
+    background: #f8f9fc;
+    color: #7d879a;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    padding: 15px;
+    text-align: left;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #f0f1f5;
+    font-size: 12px;
+    color: #455066;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+.status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    display: inline-block;
+    background: #fff3e5;
+    color: #d27b27;
+}
+
+.status.Delivered {
+    background: #e6f8ef;
+    color: #168451;
+}
+
+.status.Cancelled {
+    background: #fff0ef;
+    color: #d94d4d;
+}
+
+.status.Preparing {
+    background: #eaf1ff;
+    color: #4777ca;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* CART */
+
+.cart-total {
+    text-align: right;
+    font-size: 19px;
+    font-weight: 800;
+    padding: 18px 0;
+    color: var(--primary);
+}
+
+/* REPORT */
+
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* MOBILE */
+
+@media(max-width: 1100px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 750px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 15px;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .sidebar button {
+        display: inline-flex;
+        width: auto;
+        padding: 11px;
+        font-size: 11px;
+    }
+
+    .nav-label, .sidebar-bottom {
+        display: none;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px 14px;
+    }
+
+    .topbar {
+        gap: 10px;
+    }
+
+    .topbar h1 {
+        font-size: 19px;
+    }
+
+    .profile {
+        display: none;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h2 {
+        font-size: 21px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    form, .report-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon"><i class="fa-solid fa-utensils"></i></div>
+        <h2>Food<span>Hub.</span></h2>
+    </div>
+
+    <div class="nav-label">MAIN MENU</div>
+
+    <button class="active" onclick="showSection('dashboard',this)">
+        <i class="fa-solid fa-house"></i> Dashboard
+    </button>
+
+    <button onclick="showSection('menu',this)">
+        <i class="fa-solid fa-burger"></i> Menu Management
+    </button>
+
+    <button onclick="showSection('customers',this)">
+        <i class="fa-solid fa-users"></i> Customers
+    </button>
+
+    <button onclick="showSection('orders',this)">
+        <i class="fa-solid fa-receipt"></i> Orders
+    </button>
+
+    <button onclick="showSection('reports',this)">
+        <i class="fa-solid fa-chart-pie"></i> Analytics & Reports
+    </button>
+
+    <div class="sidebar-bottom">
+        <strong><i class="fa-solid fa-circle-check"></i> System Online</strong>
+        <p>FoodHub Admin Panel</p>
+    </div>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+    <div>
+        <h1 id="pageTitle">Dashboard Overview</h1>
+        <p>Welcome back! Here's what's happening with your restaurant.</p>
+    </div>
+
+    <div class="profile">
+        <div class="profile-icon">
+            <i class="fa-solid fa-user"></i>
+        </div>
+        <div>
+            <h4>Administrator</h4>
+            <small>Restaurant Manager</small>
+        </div>
+    </div>
+</header>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="section active">
+
+    <div class="section-heading">
+        <h2>Business Overview</h2>
+        <p>Monitor your restaurant's performance.</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon orange"><i class="fa-solid fa-burger"></i></div>
+                <i class="fa-solid fa-ellipsis"></i>
+            </div>
+            <p>Total Menu Items</p>
+            <h2 id="totalMenu">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon blue"><i class="fa-solid fa-users"></i></div>
+                <i class="fa-solid fa-ellipsis"></i>
+            </div>
+            <p>Total Customers</p>
+            <h2 id="totalCustomers">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon green"><i class="fa-solid fa-receipt"></i></div>
+                <i class="fa-solid fa-ellipsis"></i>
+            </div>
+            <p>Total Orders</p>
+            <h2 id="totalOrders">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon purple"><i class="fa-solid fa-wallet"></i></div>
+                <i class="fa-solid fa-ellipsis"></i>
+            </div>
+            <p>Total Revenue</p>
+            <h2 id="totalRevenue">Rs. 0</h2>
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Recent Orders</h3>
+            <span>Latest transactions</span>
+        </div>
+        <div id="recentOrders"></div>
+    </div>
+
+</section>
+
+<!-- MENU -->
+
+<section id="menu" class="section">
+
+    <div class="section-heading">
+        <h2>Menu Management</h2>
+        <p>Add, manage and organize your restaurant's food items.</p>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3><i class="fa-solid fa-plus-circle"></i> Add New Food Item</h3>
+        </div>
+
+        <form id="menuForm">
+
+            <div class="form-group">
+                <label>Food Name</label>
+                <input id="menuName" placeholder="e.g. Chicken Burger" required>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <input id="menuCategory" placeholder="e.g. Fast Food" required>
+            </div>
+
+            <div class="form-group">
+                <label>Price (PKR)</label>
+                <input id="menuPrice" type="number" min="0.01" step="0.01" placeholder="Enter price" required>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <input id="menuDescription" placeholder="Food description">
+            </div>
+
+            <div class="form-full">
+                <button class="primary-btn" type="submit">
+                    <i class="fa-solid fa-plus"></i> Add Food Item
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>All Menu Items</h3>
+            <span>Restaurant inventory</span>
+        </div>
+        <div id="menuTable" class="table-wrap"></div>
+    </div>
+
+</section>
+
+<!-- CUSTOMERS -->
+
+<section id="customers" class="section">
+
+    <div class="section-heading">
+        <h2>Customer Management</h2>
+        <p>Manage your restaurant customers and their information.</p>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3><i class="fa-solid fa-user-plus"></i> Register Customer</h3>
+        </div>
+
+        <form id="customerForm">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input id="customerName" placeholder="Customer name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input id="customerEmail" type="email" placeholder="Email address" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input id="customerPhone" placeholder="Phone number">
+            </div>
+
+            <div class="form-group">
+                <label>Address</label>
+                <input id="customerAddress" placeholder="Customer address">
+            </div>
+
+            <div class="form-full">
+                <button class="primary-btn" type="submit">
+                    <i class="fa-solid fa-user-plus"></i> Add Customer
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Registered Customers</h3>
+            <span>Customer directory</span>
+        </div>
+        <div id="customerTable" class="table-wrap"></div>
+    </div>
+
+</section>
+
+<!-- ORDERS -->
+
+<section id="orders" class="section">
+
+    <div class="section-heading">
+        <h2>Order Management</h2>
+        <p>Create new orders and manage existing transactions.</p>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3><i class="fa-solid fa-cart-plus"></i> Create New Order</h3>
+        </div>
+
+        <form id="orderForm">
+
+            <div class="form-group">
+                <label>Select Customer</label>
+                <select id="orderCustomer" required>
+                    <option value="">Choose customer</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Select Food Item</label>
+                <select id="orderMenu">
+                    <option value="">Choose food</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Quantity</label>
+                <input id="orderQuantity" type="number" min="1" value="1">
+            </div>
+
+            <div class="form-group" style="justify-content:end">
+                <button type="button" class="primary-btn" onclick="addToCart()">
+                    <i class="fa-solid fa-plus"></i> Add to Cart
+                </button>
+            </div>
+
+            <div class="form-full">
+                <button type="submit" class="primary-btn">
+                    <i class="fa-solid fa-check"></i> Place Order
+                </button>
+            </div>
+
+        </form>
+
+        <div class="panel-header" style="margin-top:25px">
+            <h3>Shopping Cart</h3>
+        </div>
+
+        <div id="cartTable" class="table-wrap">Cart is empty.</div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>All Orders</h3>
+            <span>Order history</span>
+        </div>
+        <div id="ordersTable" class="table-wrap"></div>
+    </div>
+
+</section>
+
+<!-- REPORTS -->
+
+<section id="reports" class="section">
+
+    <div class="section-heading">
+        <h2>Analytics & Reports</h2>
+        <p>Understand sales, customers and restaurant revenue.</p>
+    </div>
+
+    <div class="report-grid">
+
+        <div class="panel">
+            <div class="panel-header">
+                <h3>Sales by Category</h3>
+            </div>
+            <div id="categoryReport" class="table-wrap"></div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <h3>Top Customers</h3>
+            </div>
+            <div id="topCustomers" class="table-wrap"></div>
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Daily Revenue</h3>
+        </div>
+        <div id="dailyRevenue" class="table-wrap"></div>
+    </div>
+
+</section>
+
+</main>
+
+<script>
+
+const API = '';
+let menuItems = [];
+let customers = [];
+let orders = [];
+let cart = [];
+
+async function api(url, options = {}) {
+    const response = await fetch(API + url, {
+        ...options,
+        headers: {
+            'Content-Type': 'application/json',
+            ...(options.headers || {})
+        }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error || 'Something went wrong');
+    }
+
+    return data;
+}
+
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[char]);
+}
+
+function showSection(section, button) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.sidebar button').forEach(b => b.classList.remove('active'));
+
+    document.getElementById(section).classList.add('active');
+    button.classList.add('active');
+
+    const titles = {
+        dashboard: 'Dashboard Overview',
+        menu: 'Menu Management',
+        customers: 'Customer Management',
+        orders: 'Order Management',
+        reports: 'Analytics & Reports'
+    };
+
+    document.getElementById('pageTitle').textContent = titles[section];
+
+    if (section === 'reports') loadReports();
+    if (section === 'orders') loadOrders();
+    if (section === 'menu') loadMenu();
+    if (section === 'customers') loadCustomers();
+}
+
+async function loadDashboard() {
+    const [menu, customer, order] = await Promise.all([
+        api('/menu'),
+        api('/customers'),
+        api('/orders')
+    ]);
+
+    menuItems = menu;
+    customers = customer;
+    orders = order;
+
+    document.getElementById('totalMenu').textContent = menu.length;
+    document.getElementById('totalCustomers').textContent = customer.length;
+    document.getElementById('totalOrders').textContent = order.length;
+
+    const revenue = order
+        .filter(o => o.status !== 'Cancelled')
+        .reduce((sum, o) => sum + (o.totalAmount || 0), 0);
+
+    document.getElementById('totalRevenue').textContent =
+        'Rs. ' + revenue.toLocaleString();
+
+    const recent = order.slice(0, 5);
+
+    document.getElementById('recentOrders').innerHTML = recent.length ? `
+        <table>
+            <tr><th>Customer</th><th>Amount</th><th>Status</th></tr>
+            ${recent.map(o => `
+                <tr>
+                    <td><strong>${escapeHTML(o.customer?.name || 'Unknown')}</strong></td>
+                    <td>Rs. ${o.totalAmount}</td>
+                    <td><span class="status ${escapeHTML(o.status)}">${escapeHTML(o.status)}</span></td>
+                </tr>
+            `).join('')}
+        </table>
+    ` : '<div class="empty">No orders available yet.</div>';
+}
+
+async function loadMenu() {
+    menuItems = await api('/menu');
+
+    document.getElementById('menuTable').innerHTML = menuItems.length ? `
+        <table>
+            <tr><th>Food Name</th><th>Category</th><th>Price</th><th>Availability</th><th>Actions</th></tr>
+            ${menuItems.map(item => `
+                <tr>
+                    <td><strong>${escapeHTML(item.name)}</strong></td>
+                    <td>${escapeHTML(item.category)}</td>
+                    <td>Rs. ${item.price}</td>
+                    <td>${item.available ? '<span class="status Delivered">Available</span>' : '<span class="status Cancelled">Unavailable</span>'}</td>
+                    <td>
+                        <button class="action-btn small-btn" onclick="toggleAvailability('${item._id}',${item.available})">
+                            ${item.available ? 'Disable' : 'Enable'}
+                        </button>
+                        <button class="action-btn delete-btn" onclick="deleteMenu('${item._id}')">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+            `).join('')}
+        </table>
+    ` : '<div class="empty">No menu items found.</div>';
+
+    const available = menuItems.filter(i => i.available);
+
+    document.getElementById('orderMenu').innerHTML =
+        '<option value="">Choose food item</option>' +
+        available.map(i => `<option value="${i._id}">${escapeHTML(i.name)} - Rs. ${i.price}</option>`).join('');
+}
+
+document.getElementById('menuForm').addEventListener('submit', async e => {
+    e.preventDefault();
+
+    try {
+        await api('/menu', {
+            method: 'POST',
+            body: JSON.stringify({
+                name: document.getElementById('menuName').value.trim(),
+                category: document.getElementById('menuCategory').value.trim(),
+                price: Number(document.getElementById('menuPrice').value),
+                description: document.getElementById('menuDescription').value.trim()
+            })
+        });
+
+        e.target.reset();
+        alert('Food item added successfully!');
+        await loadMenu();
+        await loadDashboard();
+
+    } catch (err) {
+        alert(err.message);
+    }
+});
+
+async function deleteMenu(id) {
+    if (!confirm('Delete this food item?')) return;
+
+    try {
+        await api('/menu/' + id, { method: 'DELETE' });
+        await loadMenu();
+        await loadDashboard();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+async function toggleAvailability(id, available) {
+    try {
+        await api('/menu/' + id, {
+            method: 'PATCH',
+            body: JSON.stringify({ available: !available })
+        });
+
+        await loadMenu();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+async function loadCustomers() {
+    customers = await api('/customers');
+
+    document.getElementById('customerTable').innerHTML = customers.length ? `
+        <table>
+            <tr><th>Name</th><th>Email</th><th>Phone</th><th>Address</th></tr>
+            ${customers.map(c => `
+                <tr>
+                    <td><strong>${escapeHTML(c.name)}</strong></td>
+                    <td>${escapeHTML(c.email)}</td>
+                    <td>${escapeHTML(c.phone || '-')}</td>
+                    <td>${escapeHTML(c.address || '-')}</td>
+                </tr>
+            `).join('')}
+        </table>
+    ` : '<div class="empty">No customers registered yet.</div>';
+
+    document.getElementById('orderCustomer').innerHTML =
+        '<option value="">Choose customer</option>' +
+        customers.map(c => `<option value="${c._id}">${escapeHTML(c.name)}</option>`).join('');
+}
+
+document.getElementById('customerForm').addEventListener('submit', async e => {
+    e.preventDefault();
+
+    try {
+        await api('/customers', {
+            method: 'POST',
+            body: JSON.stringify({
+                name: document.getElementById('customerName').value.trim(),
+                email: document.getElementById('customerEmail').value.trim(),
+                phone: document.getElementById('customerPhone').value.trim(),
+                address: document.getElementById('customerAddress').value.trim()
+            })
+        });
+
+        e.target.reset();
+        alert('Customer registered successfully!');
+        await loadCustomers();
+        await loadDashboard();
+
+    } catch (err) {
+        alert(err.message);
+    }
+});
+
+function addToCart() {
+    const id = document.getElementById('orderMenu').value;
+    const quantity = Number(document.getElementById('orderQuantity').value);
+
+    const item = menuItems.find(i => i._id === id && i.available);
+
+    if (!item || !Number.isInteger(quantity) || quantity < 1) {
+        alert('Select a valid food item and quantity.');
+        return;
+    }
+
+    const existing = cart.find(i => i.menuItem === id);
+
+    if (existing) existing.quantity += quantity;
+    else cart.push({
+        menuItem: id,
+        name: item.name,
+        price: item.price,
+        quantity
+    });
+
+    renderCart();
+}
+
+function renderCart() {
+    const container = document.getElementById('cartTable');
+
+    if (!cart.length) {
+        container.innerHTML = '<div class="empty">Your cart is empty.</div>';
+        return;
+    }
+
+    const total = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+
+    container.innerHTML = `
+        <table>
+            <tr><th>Food Item</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th>Action</th></tr>
+            ${cart.map((i, index) => `
+                <tr>
+                    <td>${escapeHTML(i.name)}</td>
+                    <td>Rs. ${i.price}</td>
+                    <td>${i.quantity}</td>
+                    <td>Rs. ${i.price * i.quantity}</td>
+                    <td><button class="action-btn delete-btn" onclick="removeCartItem(${index})">Remove</button></td>
+                </tr>
+            `).join('')}
+        </table>
+        <div class="cart-total">Total: Rs. ${total.toLocaleString()}</div>
+    `;
+}
+
+function removeCartItem(index) {
+    cart.splice(index, 1);
+    renderCart();
+}
+
+document.getElementById('orderForm').addEventListener('submit', async e => {
+    e.preventDefault();
+
+    const customer = document.getElementById('orderCustomer').value;
+
+    if (!customer || !cart.length) {
+        alert('Select a customer and add items to the cart.');
+        return;
+    }
+
+    try {
+        await api('/orders', {
+            method: 'POST',
+            body: JSON.stringify({
+                customer,
+                items: cart.map(i => ({
+                    menuItem: i.menuItem,
+                    quantity: i.quantity
+                }))
+            })
+        });
+
+        cart = [];
+        renderCart();
+        document.getElementById('orderQuantity').value = 1;
+        document.getElementById('orderMenu').value = '';
+
+        alert('Order placed successfully!');
+
+        await loadOrders();
+        await loadDashboard();
+
+    } catch (err) {
+        alert(err.message);
+    }
+});
+
+async function loadOrders() {
+    orders = await api('/orders');
+
+    document.getElementById('ordersTable').innerHTML = orders.length ? `
+        <table>
+            <tr><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Update</th></tr>
+            ${orders.map(o => `
+                <tr>
+                    <td><strong>${escapeHTML(o.customer?.name || 'Unknown')}</strong></td>
+                    <td>${o.items.map(i => `${escapeHTML(i.name)} x ${i.quantity}`).join(', ')}</td>
+                    <td>Rs. ${o.totalAmount}</td>
+                    <td><span class="status ${escapeHTML(o.status)}">${escapeHTML(o.status)}</span></td>
+                    <td>
+                        <select onchange="updateStatus('${o._id}',this.value)">
+                            ${['Pending','Preparing','Delivered','Cancelled'].map(s =>
+                                `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`
+                            ).join('')}
+                        </select>
+                    </td>
+                </tr>
+            `).join('')}
+        </table>
+    ` : '<div class="empty">No orders available.</div>';
+}
+
+async function updateStatus(id, status) {
+    try {
+        await api('/orders/' + id + '/status', {
+            method: 'PATCH',
+            body: JSON.stringify({ status })
+        });
+
+        await loadOrders();
+        await loadDashboard();
+
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+async function loadReports() {
+    try {
+        const [categories, top, daily] = await Promise.all([
+            api('/reports/sales-by-category'),
+            api('/reports/top-customers'),
+            api('/reports/daily-revenue')
+        ]);
+
+        document.getElementById('categoryReport').innerHTML = categories.length ? `
+            <table>
+                <tr><th>Category</th><th>Sales</th></tr>
+                ${categories.map(r => `
+                    <tr><td>${escapeHTML(r._id || 'Other')}</td><td>Rs. ${r.totalSales}</td></tr>
+                `).join('')}
+            </table>
+        ` : '<div class="empty">No sales data yet.</div>';
+
+        document.getElementById('topCustomers').innerHTML = top.length ? `
+            <table>
+                <tr><th>Customer</th><th>Orders</th><th>Spent</th></tr>
+                ${top.map(r => `
+                    <tr>
+                        <td>${escapeHTML(r.customer.name)}</td>
+                        <td>${r.totalOrders}</td>
+                        <td>Rs. ${r.totalSpent}</td>
+                    </tr>
+                `).join('')}
+            </table>
+        ` : '<div class="empty">No customer data yet.</div>';
+
+        document.getElementById('dailyRevenue').innerHTML = daily.length ? `
+            <table>
+                <tr><th>Date</th><th>Revenue</th><th>Orders</th></tr>
+                ${daily.map(r => `
+                    <tr><td>${r._id}</td><td>Rs. ${r.revenue}</td><td>${r.orders}</td></tr>
+                `).join('')}
+            </table>
+        ` : '<div class="empty">No revenue data yet.</div>';
+
+    } catch (err) {
+        console.error(err);
+    }
+}
+
+async function initializeApp() {
+    try {
+        await Promise.all([
+            loadMenu(),
+            loadCustomers(),
+            loadOrders()
+        ]);
+
+        await loadDashboard();
+    } catch (err) {
+        console.error(err);
+        alert('Could not load data. Please check MongoDB and server connection.');
+    }
+}
+
+initializeApp();
+
+</script>
+
+</body>
+</html>
